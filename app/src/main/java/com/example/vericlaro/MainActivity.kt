@@ -1,6 +1,7 @@
 package com.example.vericlaro
 
 import android.os.Bundle
+import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -12,16 +13,37 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import com.example.vericlaro.ui.theme.VeriClaroTheme
+import com.google.firebase.firestore.FirebaseFirestore
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+
+        var firebaseStatus = "Probando Firebase..."
+
+        val db = FirebaseFirestore.getInstance()
+        val test = hashMapOf(
+            "mensaje" to "Hola Firebase!",
+            "timestamp" to System.currentTimeMillis()
+        )
+
+        db.collection("prueba")
+            .add(test)
+            .addOnSuccessListener { documentReference ->
+                Log.d("Firebase", "✅ Documento agregado con ID: ${documentReference.id}")
+                firebaseStatus = "✅ Firebase CONECTADO - ID: ${documentReference.id}"
+            }
+            .addOnFailureListener { e ->
+                Log.w("Firebase", "❌ Error agregando documento", e)
+                firebaseStatus = "❌ Firebase ERROR: ${e.message}"
+            }
+
         setContent {
             VeriClaroTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
                     Greeting(
-                        name = "Android",
+                        name = firebaseStatus, // ← Muestra el estado
                         modifier = Modifier.padding(innerPadding)
                     )
                 }
