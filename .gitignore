@@ -1,0 +1,27 @@
+# Archivos de Android Studio / IntelliJ
+.idea/
+*.iml
+.gradle/
+local.properties
+
+# Archivos de compilación
+/build/
+app/build/
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
+
+# Archivos generados por CMake o NDK
+.externalNativeBuild/
+.cxx/
+
+# Capturas automáticas
+/captures/
+
+# Archivos de logs
+*.log
+
+# Claves y credenciales sensibles
+google-services.json
+apikeys.properties
